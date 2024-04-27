@@ -4,13 +4,13 @@ With the introduction of Java 9, the bundling and deployment of Java application
 Basically, leave the dependencies/modules as they are and generate a shaded/fat jar with the maven-shade plugin. Executables are built from this jar. The downside is that the jar has to contain all JavaFX dependencies for all platforms and all their architectures. For the pom.xml you would need to specify the dependencies. Currently to geenrate a multi-platform executable the following commands are being run for each platform:
 
 * Windows:
-`mvn clean package "-Djavafx.platform=win" -P exe -f .\build_pom.xml`
+`mvn clean package "-Djavafx.platform=win" "-Dapp.name=Leguan.exe" -P exe -f .\build_pom.xml`
 
 * Linux:
-`mvn clean package "-Djavafx.platform=linux" -P shell -f .\build_pom.xml`
+`mvn clean package "-Djavafx.platform=linux" "-Dapp.name=Leguan-linux.sh" -P shell -f .\build_pom.xml`
 
 * Mac-Aarch64:
-`mvn clean package "-Djavafx.platform=mac-aarch64" -P shell -f .\build_pom.xml`
+`mvn clean package "-Djavafx.platform=mac-aarch64" "-Dapp.name=Leguan-mac-aarch64.sh" -P shell -f .\build_pom.xml`
 
 **Note**: You would need to specify all platforms + architectures as stated in [JavaFX parent pom.](https://repo1.maven.org/maven2/org/openjfx/javafx/19/javafx-19.pom)
 Since the classes specified in each module overlap it has to be done individually.
