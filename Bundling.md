@@ -1,21 +1,19 @@
 With the introduction of Java 9, the bundling and deployment of Java applications has changed. For the Leguan Simulator, non-modular dependencies make building executables more difficult. The dependencies in question are ANTLR and RichtextFX. The following explains how bundling is currently handled.
 
-## Shaded/ fat jar [works partly]
-Basically, leave the dependencies/modules as they are and generate a shaded/fat jar with the maven-shade plugin. Executables are built from this jar. The downside is that the jar has to contain all JavaFX dependencies for all platforms and all their architectures. For the pom.xml you would need to specify the dependencies like this:
+## Shaded/ fat jar [Current approach]
+Basically, leave the dependencies/modules as they are and generate a shaded/fat jar with the maven-shade plugin. Executables are built from this jar. The downside is that the jar has to contain all JavaFX dependencies for all platforms and all their architectures. For the pom.xml you would need to specify the dependencies. Currently to geenrate a multi-platform executable the following commands are being run for each platform:
 
-`
-...
-<dependency>
-    <groupId>org.openjfx</groupId>
-    <artifactId>javafx-graphics</artifactId>
-    <version>${javafx.version}</version>
-    <classifier>win</classifier>
-</dependency>
-...
-`
+* Windows:
+`mvn clean package "-Djavafx.platform=win" -P exe -f .\build_pom.xml`
+
+* Linux:
+`mvn clean package "-Djavafx.platform=linux" -P shell -f .\build_pom.xml`
+
+* Mac-Aarch64:
+`mvn clean package "-Djavafx.platform=mac-aarch64" -P shell -f .\build_pom.xml`
 
 **Note**: You would need to specify all platforms + architectures as stated in [JavaFX parent pom.](https://repo1.maven.org/maven2/org/openjfx/javafx/19/javafx-19.pom)
-But that will not even work on all platforms since most classes in these modules overlap each other.
+Since the classes specified in each module overlap it has to be done individually.
 
 
 ## JLink/ JPackage [not used]
@@ -46,3 +44,10 @@ mvn org.apache.maven.plugins:maven-install-plugin:3.1.1:install-file  -Dfile=".\
 
 ### Building
 With this steps done all dependencies should now be modular and compatible with jlink and jpackage.
+
+
+
+
+mvn clean package "-Djavafx.platform=win" -P exe -f .\build_pom.xml
+
+mvn clean package "-Djavafx.platform=mac-aarch64" -P shell -f .\build_pom.xml
